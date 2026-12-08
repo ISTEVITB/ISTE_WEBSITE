@@ -1,0 +1,32 @@
+:root {
+  --blue-0: #0B2B66;
+  --blue-1: #173C95;
+  --blue-2: #2F51B2;
+  --blue-3: #4B6DC7;
+  --blue-4: #6C87D8;
+  --blue-5: #8CA0E5;
+  --blue-6: #C6D3FF;
+  --blue-7: #E0E8FF;
+  color-scheme: dark;
+  --site-background: #000000;
+  --site-text: var(--blue-7);
+  --site-muted: var(--blue-6);
+  --site-divider: var(--blue-2);
+  --site-accent: var(--blue-5);
+  --site-accent-hover: var(--blue-7);
+  --site-accent-text: var(--blue-0);
+  --site-accent-glow: #4B6DC7a6;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--site-background);
+  color: var(--site-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
