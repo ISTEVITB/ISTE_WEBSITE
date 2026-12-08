@@ -1,0 +1,19 @@
+.member-cards.faculty-profiles { gap: 1.5rem; margin-block: 0; }
+.member-cards.faculty-profiles li { padding: 0; border-radius: 1rem; overflow: hidden; text-align: left; background: #000; }
+.profile-image { height: 270px; position: relative; overflow: hidden; }
+.profile-image span {
+  display: grid; height: 100%; place-items: center;
+  background: radial-gradient(ellipse at 36% 10%, #284987, #101b36 65%, black);
+  color: var(--blue-6); font: 500 5rem/1 Georgia, serif; letter-spacing: -.07em;
+}
+.profile-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+.profile-image:has(img)::after { top: 75%; }
+.profile-image::after { content: ''; position: absolute; inset: 25% 0 0; background: linear-gradient(transparent, black); pointer-events: none; }
+.profile-caption { padding: 0 1.25rem 1.5rem; }
+.profile-caption p { padding-bottom: .8rem; margin: 0 0 1rem; border-bottom: 1px solid var(--site-divider); color: var(--blue-5); }
+.chapter-section .profile-caption h2 { font-size: 1.45rem; color: var(--blue-7); }
+.profile-caption small { display: block; margin-top: .4rem; font-size: 1rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .profile-image > * { transition: transform 300ms ease; }
+  .faculty-profiles li:hover .profile-image > * { transform: scale(1.05); }
+}
