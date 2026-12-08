@@ -1,0 +1,145 @@
+@font-face {
+  font-family: 'Hero DM Sans';
+  src: url('./assets/fonts/dm-sans.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.chapter-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 7rem 1.25rem;
+  background: var(--site-background);
+  font-family: 'Hero DM Sans', system-ui, sans-serif;
+}
+
+html { scroll-padding-top: 6rem; }
+.hero-header > * { pointer-events: auto; }
+.hero-header {
+  pointer-events: none;
+  font-family: 'Hero DM Sans', system-ui, sans-serif;
+  position: fixed;
+  inset: 1.6rem 0 auto;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  z-index: 9;
+}
+
+.hero-seal { position: absolute; left: clamp(1rem, 3.5vw, 4rem); display: flex; }
+.hero-seal img { width: clamp(46px, 5vw, 76px); height: auto; clip-path: circle(48%); }
+.hero-type { text-align: center; min-width: 0; }
+.hero-word {
+  width: fit-content;
+  margin: 0 auto;
+  padding-right: .075em;
+  font: 900 clamp(7rem, min(24vw, 45svh), 25rem)/.89 'Arial Black', system-ui, sans-serif;
+  letter-spacing: -.075em;
+  color: transparent;
+  background: linear-gradient(112deg, var(--blue-5) 5%, var(--blue-6) 54%, var(--blue-7) 91%);
+  background-clip: text;
+}
+
+.hero-type h1 {
+  margin: clamp(16px, 2.7vh, 32px) 0 0;
+  font-size: clamp(2rem, 5.2vw, 5.8rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  color: var(--blue-7);
+}
+
+.hero-type p {
+  margin: .7em auto 0;
+  font-size: clamp(1rem, 2vw, 2rem);
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  color: var(--blue-6);
+  text-wrap: balance;
+}
+
+.hero-events-link {
+  position: absolute;
+  inset-block-end: clamp(1.25rem, 4svh, 3rem);
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 3rem;
+  padding: .75rem 1.85rem;
+  border: 1px solid rgb(198 211 255 / 58%);
+  border-radius: 999px;
+  color: var(--blue-7);
+  background: linear-gradient(155deg, rgb(140 160 229 / 32%), rgb(23 60 149 / 28%));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgb(224 232 255 / 30%), 0 0 1.4rem rgb(75 109 199 / 46%);
+  text-decoration: none;
+}
+
+.hero-events-link:hover,
+.hero-events-link:focus-visible {
+  border-color: var(--blue-6);
+  box-shadow: inset 0 1px 0 rgb(224 232 255 / 50%), 0 0 1.8rem var(--site-accent-glow);
+}
+
+.hero-events-link:focus-visible { outline: 2px solid var(--blue-7); outline-offset: 4px; }
+
+@media (max-width: 940px) {
+  html { scroll-padding-top: 11rem; }
+  .hero-header { padding: 0 .75rem; inset-block-start: 1rem; gap: .7rem; }
+  .hero-seal { position: static; justify-self: start; }
+  .hero-header .gooey-nav { box-sizing: border-box; max-width: 100%; border-radius: 1.25rem; }
+  .hero-header .gooey-nav__list { justify-content: center; }
+  .hero-header .gooey-nav { --gn-x: .65rem; --gn-y: .55rem; --gn-gap: 1px; }
+  .chapter-hero { padding-block: 12rem 7rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word { animation: hero-word-entry 2.6s cubic-bezier(.22,.65,.24,1) both; }
+  .hero-header, .hero-type h1, .hero-type p { animation: hero-caption-in .65s ease-out 2s both; }
+  .hero-type h1 { animation-delay: 2.12s; }
+  .hero-type p { animation-delay: 2.27s; }
+  .hero-events-link {
+    animation: hero-caption-in .65s ease-out 2.4s both;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  html:not([data-loader-phase="revealing"]):has(.loader:not([hidden])) :is(.hero-header, .chapter-hero *) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes hero-word-entry {
+  0% { opacity: .15; transform: translateX(-28vw) scale(8); }
+  48% { opacity: 1; transform: translateX(-2vw) scale(2.15); }
+  76% { transform: scale(1.9); }
+  100% { color: transparent; transform: none; }
+}
+@keyframes hero-caption-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.hero-sonar {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask-image: radial-gradient(ellipse at center, rgb(0 0 0 / 36%), black 75%);
+}
+
+.sonar-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-sonar { animation: sonar-reveal .56s ease-out 2.6s both; }
+}
+
+@keyframes sonar-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
