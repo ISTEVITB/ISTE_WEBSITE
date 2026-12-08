@@ -1,0 +1,110 @@
+.chapter-section {
+  padding: clamp(1.5rem, 3vw, 3rem) max(1.25rem, calc((100% - 64rem) / 2));
+  border-top: 1px solid var(--site-divider);
+  text-align: center;
+}
+
+.chapter-section h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.member-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-cards li {
+  padding: 3rem 1rem;
+  border: 1px solid var(--site-divider);
+  border-radius: 1rem;
+  color: var(--site-muted);
+}
+
+#site-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+  background: var(--site-background);
+}
+
+#site-content > section {
+  box-sizing: border-box;
+
+  border-top: 0;
+}
+
+.chapter-section, .chapter-events {
+  display: grid;
+  align-content: center;
+}
+
+
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="waiting"]:not(:focus-within) {
+    opacity: 0;
+    translate: 0 26px;
+  }
+
+  [data-reveal="visible"] {
+    transition: opacity 620ms ease-out, translate 680ms cubic-bezier(.22, 1, .36, 1);
+    opacity: 1;
+    translate: none;
+  }
+
+  .member-cards li:nth-child(2) { transition-delay: 70ms; }
+  .member-cards li:nth-child(3) { transition-delay: 140ms; }
+}
+
+/* Use the viewport for the gallery and subsequent chapter sections. */
+#faculty-coordinators,
+#faculty-coordinators ~ section {
+  padding-inline: clamp(1rem, 3vw, 4rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#faculty-coordinators h2,
+#faculty-coordinators ~ section h2 {
+  font-size: clamp(2rem, 4.25vw, 4.5rem);
+  line-height: 1.08;
+}
+
+
+
+
+.about-sketch { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:clamp(2rem,6vw,6rem); align-items:center; text-align:left; margin-bottom:0; }
+.about-motto { max-width:60ch; line-height:1.6; margin:1rem 0 2rem; }
+.about-frames { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.about-frames > article { padding:1.6rem; border:1px solid #739fdf44; border-radius:18px; background:#749bdd0b; }
+.about-emblem { position:relative; justify-self:center; width:min(100%,320px); aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle,#406db82b,transparent 72%); transition:transform .25s,filter .25s; }
+.about-emblem { overflow:hidden; clip-path:circle(50%); }
+.about-emblem img { display:block; width:108%; height:108%; max-width:none; position:absolute; inset:-4%; object-fit:cover; }
+@media(hover:hover) { .about-emblem:hover { transform:scale(1.055); filter:drop-shadow(0 8px 18px #489fff55); } .about-emblem:hover::after { content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none; background:radial-gradient(circle at var(--shine-x) var(--shine-y),#fff7,transparent 27%); } }
+@media(max-width:680px) { .about-sketch { grid-template-columns:1fr; } .about-emblem { width:min(62vw,220px); } }
+@media(prefers-reduced-motion:reduce) { .about-emblem,.about-emblem:hover { transition:none; transform:none; } }
+
+:is(#achievements-title, #faculty-title, #events-title, #team-title, #representatives-title, #about-title, #feedback) {
+  font-family: 'Hero DM Sans', system-ui, sans-serif;
+  font-weight: 500;
+}
+.about-frames h3 { margin:0 0 .7rem; }
+.about-frames p, .about-frames ul { margin:0; line-height:1.6; }
+.about-frames ul { padding-inline-start:1.15rem; }
+.about-frames li + li { margin-top:.45rem; }
+.about-tagline { margin:1.5rem 0 0; font-weight:600; }
+@media(max-width:560px) { .about-frames { grid-template-columns:1fr; } }
+
+#contact { background:var(--site-background); color:var(--site-text); }
+#contact *, #contact *::before, #contact *::after { box-sizing:border-box; }
+#contact .contact-globe-fade { background:linear-gradient(to top,var(--site-background),transparent); }
+#contact form { min-width:0; background:color-mix(in srgb,var(--site-background) 96%,var(--site-accent)); border:1px solid color-mix(in srgb,var(--site-accent) 28%,transparent); }
+#contact form .grid > div { min-width:0; }
+#contact :is(input,textarea) { width:100%; min-width:0; max-width:100%; background:color-mix(in srgb,var(--site-background) 92%,var(--site-accent)); color:var(--site-text); }
+#contact label { color:var(--site-muted); }
+#contact :is(input,textarea):focus-visible { outline:2px solid var(--site-accent); outline-offset:2px; }
+ #site-content > :is(#events,#team,#representatives,#contact) { padding-block:clamp(1.5rem,3vw,3rem); }
