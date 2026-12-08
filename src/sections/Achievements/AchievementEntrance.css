@@ -1,0 +1,56 @@
+.achievement-entrance {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(24rem, 70svh, 48rem);
+  place-items: center;
+  overflow: hidden;
+  background: var(--site-background);
+}
+.cosmic-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 23%, black 78%, transparent);
+}
+.cosmic-tile {
+  position: absolute;
+  inset: 0;
+  color: var(--blue-6);
+}
+.cosmic-tile::before, .cosmic-tile::after {
+  content: '';
+  position: absolute;
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  box-shadow: var(--stars);
+}
+.cosmic-tile::after { top: 2000px; }
+.cosmic-horizon {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: 65%;
+  height: 105%;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 -1px 2px var(--blue-6), 0 -5px 25px var(--blue-3), 0 -18px 80px var(--blue-1);
+}
+.achievement-entrance h2 {
+  margin: 0;
+  font: 500 clamp(2.7rem, 7vw, 7rem)/1.05 'Hero DM Sans', system-ui, sans-serif;
+  letter-spacing: -.055em;
+}
+#home [data-slot="sonar-grid"], #home .hero-sonar {
+  mask-image: linear-gradient(black 74%, transparent), radial-gradient(ellipse at center, rgb(0 0 0 / 36%), black 75%);
+  mask-composite: intersect;
+}
+.achievement-entrance + .chapter-section { border-top: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cosmic-tile { animation: achievement-stars var(--drift-time) linear infinite; }
+  @keyframes achievement-stars { to { transform: translateY(-2000px); } }
+}

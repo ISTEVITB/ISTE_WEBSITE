@@ -1,0 +1,11 @@
+.award-feature { width: min(64rem, calc(100% - 2.5rem)); margin: auto; }
+.award-feature__row { display: grid; grid-template-columns: minmax(0, 320px) 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+.award-feature h3 { font: 500 clamp(2rem, 4vw, 3.5rem)/1.1 Georgia, serif; margin: .25em 0; }
+.award-feature p { line-height: 1.6; color: var(--site-muted); }
+.award-feature .tilted-card__front { background: black; }
+.award-feature .tilted-card__img { object-fit: contain; clip-path: inset(7.8% 8% 8% round 2px); }
+.award-feature .tilted-card__back { background: #161616; padding: 1.2rem; box-sizing: border-box; }
+.award-feature__ceremony { display: block; width: 100%; max-height: 32rem; object-fit: cover; object-position: center 48%; border-radius: 1rem; margin-top: 2rem; }
+@media (max-width: 680px) {
+  .award-feature__row { grid-template-columns: 1fr; justify-items: center; }
+}
