@@ -34,7 +34,7 @@ export const members = [
   {
     "name": "Ch.Niveditha",
     "photo": nivedithaPortrait,
-    "role": "Secretory",
+    "role": "Secretary",
     "registration": "24PA1A4221",
     "branch": "AI&ML"
   },
