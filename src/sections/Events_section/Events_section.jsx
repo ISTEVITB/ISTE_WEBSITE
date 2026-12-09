@@ -55,7 +55,24 @@ const frames = [
       'Exploring the advantages, limitations and future of Vibe Coding.',
     ],
   },
-  { name: 'Prayoga', logo: prayoga, banner: prayoga, accent: '#192237' },
+  {
+    name: 'PRAYOGA 2K26', logo: prayoga, banner: prayoga, accent: '#192237',
+    tagline: 'Turn Your Ideas Into Prototypes',
+    about: [
+      'The ISTE Student Chapter organized PRAYOGA 2K26, a two-day hackathon for first-year B.Tech students on 11 and 12 March 2026 at Vishnu Institute of Technology. The event aimed to encourage students to transform their innovative ideas into working prototypes that address real-world problems.',
+      'The hackathon was conducted in two rounds. In the first round, teams registered through Unstop and completed an online assessment. Based on their performance, 40 teams were shortlisted for the final hackathon. During the final round, students worked in teams to develop real-world projects, applying their creativity and technical knowledge. Many teams utilized Artificial Intelligence tools and Vibe Coding techniques to accelerate their development process.',
+      'The event provided first-year students with an excellent opportunity to gain practical experience in prototyping, teamwork, presentation and problem-solving. PRAYOGA successfully fostered innovation, collaboration and hands-on learning among budding engineers.',
+    ].join('\n\n'),
+    highlights: [
+      'Two-day hackathon conducted on 11 and 12 March 2026.',
+      'Organized exclusively for first-year B.Tech students.',
+      'Online assessment conducted through Unstop.',
+      '40 teams shortlisted for the final hackathon.',
+      'Real-world project development in teams.',
+      'Utilization of Artificial Intelligence tools and Vibe Coding.',
+      'Hands-on experience in prototyping, teamwork and presentation.',
+    ],
+  },
   { name: 'Git & GitHub Workshop', logo: gitWorkshop, banner: gitWorkshop, accent: '#fae28e', about: 'The ISTE Student Chapter conducted a hands-on Git & GitHub Workshop on 19 and 20 August 2026 for students from CSE, IT, CSBS, AI&ML, and AI&DS. Practical demonstrations introduced version control, essential Git commands, and the Git workflow. Participants created and managed GitHub repositories and practised commit, push, pull, and clone operations. Interactive exercises and discussions helped students clarify doubts and strengthen their understanding of version control in software development.' },
   { name: 'Vyuha', logo: vyuha, banner: vyuha, accent: '#f7f1e5', about: 'Vyuha - The Business & Strategy Challenge was a three-day ISTE Student Chapter event held from 28 to 30 September 2026 for second- and third-year students. Day 1 introduced business fundamentals, entrepreneurship, and the Business Model Canvas. Day 2 featured six business case studies and an auction activity focused on competition, negotiation, and decision-making. On Day 3, teams pitched business ideas covering the problem, solution, business model, market opportunity, feasibility, and competitors. Evaluation and prize distribution concluded the event, which helped participants practise strategic thinking, problem-solving, and communication.' },
 ];
@@ -88,4 +105,3 @@ export default function EventsSection() {
     </section>
   );
 }
-
