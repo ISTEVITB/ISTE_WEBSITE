@@ -1,0 +1,38 @@
+name: Publish college website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-college-site
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publish compiled files
+        shell: bash
+        run: |
+          set -eu
+          git rev-parse HEAD > dist/release.txt
+          git fetch origin refs/heads/cpanel-site
+          base=$(git rev-parse FETCH_HEAD)
+          index=$(mktemp -u)
+          export GIT_INDEX_FILE="$index"
+          git --work-tree="$PWD/dist" add -f -A -- .
+          tree=$(git write-tree)
+          git config user.name "ISTE deployment"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" -p "$base" -m "Publish $(cat dist/release.txt)")
+          git push origin "$commit:refs/heads/cpanel-site"
