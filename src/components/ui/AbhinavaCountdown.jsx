@@ -1,28 +1,41 @@
 import { useEffect, useState } from 'react';
-import VaporCountdown from './countdown-vapor-digits';
 import './AbhinavaCountdown.css';
 
 const opens = Date.parse('2026-12-12T16:30:00+05:30');
 const closes = Date.parse('2026-12-19T16:30:00+05:30');
+const labels = ['Days', 'Hours', 'Minutes', 'Seconds'];
 
 export default function AbhinavaCountdown() {
   const [now, setNow] = useState(Date.now);
-  const target = now < opens ? opens : now < closes ? closes : null;
+  const upcoming = now < opens;
+  const closed = now >= closes;
   useEffect(() => {
-    if (target === null) return;
+    if (closed) return;
     const update = () => setNow(Date.now());
-    const timer = setTimeout(update, Math.max(0, target - Date.now()));
+    const timer = setInterval(update, 1000);
     document.addEventListener('visibilitychange', update);
     return () => {
-      clearTimeout(timer);
+      clearInterval(timer);
       document.removeEventListener('visibilitychange', update);
     };
-  }, [target]);
+  }, [closed]);
+
+  const seconds = Math.max(0, Math.ceil(((upcoming ? opens : closes) - now) / 1000));
+  const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
   return (
-    <div className="abhinava-clock" aria-label="ABHINAVA online quiz countdown">
-      <strong role="status">{target === opens ? 'Online quiz opens in' : target === closes ? 'Online quiz closes in' : 'Online quiz closed'}</strong>
-      {target && <VaporCountdown key={target} targetDate={target} />}
-      <small>12–19 December 2026 · 4:30 PM IST on both dates</small>
+    <div className="abhinava-clock">
+      <strong role="status">{closed ? 'Online quiz closed' : upcoming ? 'Online quiz opens in' : 'Online quiz closes in'}</strong>
+      {!closed && (
+        <div className="abhinava-clock__units" role="timer" aria-live="off">
+          {labels.map((label, i) => (
+            <div className="abhinava-clock__unit" key={label}>
+              <span>{String(values[i]).padStart(2, '0')}</span>
+              <small>{label}</small>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="abhinava-clock__date">{upcoming ? 'Opens 12' : closed ? 'Closed 19' : 'Closes 19'} December 2026 · 4:30 PM IST</div>
     </div>
   );
 }

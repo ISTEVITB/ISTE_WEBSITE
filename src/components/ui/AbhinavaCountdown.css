@@ -1,10 +1,43 @@
-.abhinava-clock { width:fit-content; max-width:100%; box-sizing:border-box; overflow:hidden; margin-top:1.2rem; padding:1rem 1.2rem; border:1px solid #ab774d; border-radius:.75rem; background:linear-gradient(125deg,#401c19,#281012); color:#ffdda0; }
-.abhinava-clock strong,.abhinava-clock small { display:block; }
-.abhinava-clock strong { font:600 1.1rem/1.3 Georgia,serif; }
-.abhinava-clock small { color:#efd1ad; font:normal .78rem/1.45 system-ui,sans-serif; }
-.vapor-clock { display:inline-grid; position:relative; margin:.65rem 0; font-family:Georgia,serif; }
-.vapor-clock__digits { display:flex; justify-content:center; font-weight:700; font-variant-numeric:tabular-nums; }
-.vapor-clock__unit { font:600 .59rem/1.2 system-ui,sans-serif; letter-spacing:.08em; text-align:center; }
-.vapor-clock__canvas { position:absolute; pointer-events:none; }
-@media (prefers-reduced-motion:no-preference) { .vapor-clock[data-animated] .vapor-clock__digits { opacity:0; } }
-@media (prefers-reduced-motion:reduce) { .vapor-clock__canvas { display:none; } }
+.abhinava-clock {
+  width: min(100%, 25rem);
+  box-sizing: border-box;
+  margin-top: 1.25rem;
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  color: #fff0d4;
+  background: linear-gradient(120deg, #42211c, #291416);
+  border: 1px solid #916344;
+  border-radius: .85rem;
+}
+.abhinava-clock strong {
+  display: block;
+  font: 600 1.2rem/1.3 Georgia, serif;
+}
+.abhinava-clock__units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1rem 0;
+}
+.abhinava-clock__unit {
+  display: grid;
+  gap: .35rem;
+  text-align: center;
+}
+.abhinava-clock__unit + .abhinava-clock__unit { border-left: 1px solid #755045; }
+.abhinava-clock__unit span {
+  color: #ffe4aa;
+  font: 600 clamp(1.6rem, 3.4vw, 2.5rem)/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.abhinava-clock__unit small {
+  color: #edc698;
+  font: 600 .64rem/1.35 system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.abhinava-clock__date {
+  margin-top: .65rem;
+  padding-top: .65rem;
+  border-top: 1px solid #755045;
+  color: #f0d5b3;
+  font: 400 .8rem/1.45 system-ui, sans-serif;
+}
