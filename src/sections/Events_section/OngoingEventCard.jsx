@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import AbhinavaCountdown from '../../components/ui/AbhinavaCountdown';
 import './OngoingEventCard.css';
 
 export default function OngoingEventCard({ event }) {
@@ -60,6 +61,7 @@ export default function OngoingEventCard({ event }) {
             {event.tagline && <p><em>{event.tagline}</em></p>}
             <h5>About the event</h5>
             <p>{event.about || 'Event details coming soon.'}</p>
+            {event.name === 'ABHINAVA 2K26' && <AbhinavaCountdown />}
           </div>
         </div>
         <footer className="ongoing-event__actions">
