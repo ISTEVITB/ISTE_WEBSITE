@@ -695,33 +695,6 @@ export default function ContactWithGlobe({
   description = "Ask ISTE VITB about chapter events, workshops, and ways to get involved.",
   className,
 }: ContactWithGlobeProps) {
-  const [sending, setSending] = useState(false);
-  const [notice, setNotice] = useState("");
-  async function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (sending) return;
-    const form = event.currentTarget;
-    const fields = Object.fromEntries(new FormData(form));
-    setSending(true);
-    setNotice("");
-    try {
-      const response = await fetch("https://formsubmit.co/ajax/" + chapterEmail, {
-        method: "POST",
-        headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify(fields),
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!response.ok) throw new Error("Service unavailable");
-      const result = await response.json();
-      if (String(result.success) !== "true") throw new Error("Request declined");
-      setNotice("The email service has accepted your message.");
-      form.reset();
-    } catch {
-      setNotice("Delivery could not be confirmed. Your message is still here. Please try again later or email " + chapterEmail + " directly.");
-    } finally {
-      setSending(false);
-    }
-  }
   return (
     <section id="contact" aria-labelledby="contact-title"
       className={cn(
@@ -813,7 +786,7 @@ export default function ContactWithGlobe({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1.0, delay: 0.35, ease: smoothEase }}
-            onSubmit={submitEnquiry} className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 flex flex-col gap-5"
+            action={`https://formsubmit.co/${chapterEmail}`} method="post" className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 flex flex-col gap-5"
           >
             <div>
               <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-0.5">
@@ -872,11 +845,10 @@ export default function ContactWithGlobe({
               />
             </div>
 
-            <button disabled={sending} type="submit" className="w-fit h-11 px-8 rounded-xl font-semibold text-sm bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 group">
-              {sending ? "Sending…" : "Send message"}
+            <button type="submit" className="w-fit h-11 px-8 rounded-xl font-semibold text-sm bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 group">
+              Send message
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
-            <p role="status" aria-live="polite">{notice}</p>
           </motion.form>
         </div>
       </div>
