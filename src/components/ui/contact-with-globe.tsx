@@ -695,6 +695,13 @@ export default function ContactWithGlobe({
   description = "Ask ISTE VITB about chapter events, workshops, and ways to get involved.",
   className,
 }: ContactWithGlobeProps) {
+  const [sending, setSending] = useState(false);
+  useEffect(() => {
+    const reset = () => setSending(false);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
+
   return (
     <section id="contact" aria-labelledby="contact-title"
       className={cn(
@@ -786,6 +793,10 @@ export default function ContactWithGlobe({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1.0, delay: 0.35, ease: smoothEase }}
+            onSubmit={event => {
+              if (sending) event.preventDefault();
+              else setSending(true);
+            }}
             action={`https://formsubmit.co/${chapterEmail}`} method="post" className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 flex flex-col gap-5"
           >
             <div>
@@ -845,10 +856,11 @@ export default function ContactWithGlobe({
               />
             </div>
 
-            <button type="submit" className="w-fit h-11 px-8 rounded-xl font-semibold text-sm bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 group">
-              Send message
+            <button disabled={sending} type="submit" className="w-fit h-11 px-8 rounded-xl font-semibold text-sm bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 group">
+              {sending ? "Sending…" : "Send message"}
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
+            <span role="status">{sending && "Waiting for FormSubmit to confirm your enquiry. Please keep this page open."}</span>
           </motion.form>
         </div>
       </div>
