@@ -6,6 +6,7 @@ import anushaPortrait from './s-anusha.optimized.webp';
 import harshaPortrait from './g-harsha-vardhan.optimized.webp';
 import civilPortrait from './ch-bharath-chandra.optimized.webp';
 import mechanicalPortrait from './j-chandra-sekhar.optimized.webp';
+import suriBabuPortrait from './suri-babu-joga.webp';
 import AccordionGallery from './AccordionGallery';
 import './FacultySection.css';
 
@@ -13,6 +14,7 @@ const branches = [
   ['CSE', anushaPortrait, 'S.Anusha', 'Assistant Professor'], ['AI&ML', srideviPortrait, 'M.Sridevi', 'Assistant Professor'], ['AI&DS', kiranVarmaPortrait, 'Kiran Varma', 'Assistant Professor'],
   ['IT & CSBS', harshaPortrait, 'G Harsha Vardhan', 'Assistant Professor'], ['ECE', bharathKumarPortrait, 'R. BHARATH KUMAR', 'Assistant Professor'],
   ['EEE', vijethaPortrait, 'I.V.V. VIJETHA', 'Assistant Professor'], ['Mechanical', mechanicalPortrait, 'J Chandra Sekhar', 'Assistant Professor'], ['Civil', civilPortrait, 'Ch.Bharath Chandra', 'Assistant Professor'],
+  ['Basic Science department', suriBabuPortrait, 'Dr. SURI BABU JOGA', 'Assistant Professor'],
 ];
 const items = branches.map(([label, photo, name, designation]) => ({
   label,
