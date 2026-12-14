@@ -53,7 +53,7 @@ function ChapterPage() {
       <div className="about-sketch">
         <div>
           <h2 id="about-title">About</h2>
-          <p className="about-motto">ISTE VITB is a student-led technical community at Vishnu Institute of Technology, Bhimavaram. Students from across branches meet here to learn tech skills, build projects, and run events together.</p>
+          <p className="about-motto">ISTEVITB is the student chapter of the Indian Society for Technical Education at Vishnu Institute of Technology, Bhimavaram. Students from across branches meet here to learn tech skills, build projects, and run events together.</p>
           <div className="about-frames">
             <article>
               <h3>Who We Are</h3>
