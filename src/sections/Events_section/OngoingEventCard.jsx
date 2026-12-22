@@ -65,10 +65,10 @@ export default function OngoingEventCard({ event }) {
           </div>
         </div>
         <footer className="ongoing-event__actions">
-          {event.registrationUrl ? <a href={event.registrationUrl} target="_blank" rel="noopener noreferrer">Register Now</a> : <button disabled title="Registration link coming soon">Register Now</button>}
-
+          {event.registrationClosed && <p className="ongoing-event__pending" role="status">Registrations closed</p>}
+          {!event.registrationClosed && (event.registrationUrl ? <a href={event.registrationUrl} target="_blank" rel="noopener noreferrer">Register Now</a> : <button disabled title="Registration link coming soon">Register Now</button>)}
         </footer>
-        {!event.registrationUrl && <p className="ongoing-event__pending">Registration link coming soon.</p>}
+        {!event.registrationUrl && !event.registrationClosed && <p className="ongoing-event__pending">Registration link coming soon.</p>}
       </article>
     </details>
   );
